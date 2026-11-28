@@ -31,7 +31,7 @@ public sealed class AlchimexOptions
 }
 
 /// <summary>
-/// Alchimex (https://alchimex.io), a no-account swap that fixes the rate when a batch is created.
+/// Alchimex (https://alchimex.io), a no-account swap with a floating rate.
 /// GET rate?from&amp;to&amp;amount → { amount_from, amount_to } with the 0.5% fee already included.
 /// Assets are codes with the network built in: XMR, BTC, ETH, USDT (Ethereum), USDT-TRX (Tron).
 /// USDT-TRX → XMR is sometimes refused ("invalid_request"), so buys fall back to USDT on Ethereum.
@@ -59,7 +59,8 @@ public sealed class AlchimexClient : IAlchimexClient
     public string? SiteUrl => opt.SiteUrl;
     public char PrivacyLevel => opt.PrivacyLevel;
     public decimal MinAmountUsd => opt.MinAmountUsd;
-    public string RateType => RateTypes.Fixed; // the rate is always fixed at batch creation (fixed board only on MoneroPriceNow)
+    // Floating: Alchimex confirmed by email on 2026-11-26 that its rate is floating, not fixed.
+    public string RateType => RateTypes.Float;
 
     public async Task<PriceResult?> GetSellPriceAsync(PriceQuery query, CancellationToken ct = default)
     {
